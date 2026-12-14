@@ -1,12 +1,11 @@
 #include <LiquidCrystal.h>
 
-// Pin placement LCD
+//Pin placement LCD
 const int rs = 12, e = 11, d4 = 5, d5 = 4, d6 = 3, d7 = 2;
 LiquidCrystal lcd(rs, e, d4, d5, d6, d7);
 
-const int sensorPin = 7;
 const int buzzerPin = 8; 
-//const int tiltPin = x;
+const int tiltPin = 7;
 
 bool doorOpen = false;
 unsigned long openStartTime = 0;
@@ -17,10 +16,11 @@ int openCount = 0;
 void setup() {
   // put your setup code here, to run once:
   lcd.begin(16, 2);
+  
 
-  pinMode(sensorPin, INPUT_PULLUP);
+  //Pin placement buzzer
   pinMode(buzzerPin, OUTPUT);
-  // Pin placement tilt switch
+  //Pin placement tilt switch
   pinMode(tiltPin, INPUT_PULLUP);
 
   Serial.begin(9600);
@@ -39,22 +39,24 @@ void loop()
   int state = digitalRead(tiltPin);
 
   lcd.setCursor(0, 0);
+  //lcd.print("                "); // spaces to make sure the correct message is displayed
   if (state == LOW) 
   {
-    lcd.print("Upright ");   // switch closed
+    lcd.print("Door open  ");   // switch open
   } 
   else 
   {
-    lcd.print("Tilted  ");   // switch open
+    lcd.print("Door closed  ");   // switch closed
   }
 
   delay(100);
-
+  //0 = tilted, 1 = upright
+  
 }
 
 void doorStatus()
 {
-  bool sensorState = digitalRead(sensorPin);
+  bool sensorState = digitalRead(tiltPin);
 
   // Door opened
   if (sensorState == LOW && !doorOpen)
@@ -98,4 +100,5 @@ void openDuration()
       Serial.println("ALARM");
     }
   }
+  
 }
