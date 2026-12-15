@@ -65,9 +65,9 @@ void doorStatus()
 
     openCount++;
 
-    Serial.print("OPEN,");
+    Serial.print("OPENED ");
     Serial.print(openCount);
-    Serial.println("");
+    Serial.println(" time(s)");
   }
 
   // Door closed
@@ -75,14 +75,16 @@ void doorStatus()
   {
     doorOpen = false;
 
-    unsigned long duration =
-      (millis() - openStartTime) / 1000;
+    unsigned long duration = (millis() - openStartTime) / 1000;
 
     digitalWrite(buzzerPin, LOW);
 
-    Serial.print("CLOSED,");
+    lcd.setCursor(0, 1);
+  	lcd.print("                ");   // 16 spaces added: removes ALAR
+    
+    Serial.print("CLOSED AFTER ");
     Serial.print(duration);
-    Serial.println("");
+    Serial.println(" SECONDS");
   }
 }
 
@@ -97,7 +99,12 @@ void openDuration()
       digitalWrite(buzzerPin, HIGH);
 
       lcd.setCursor(0, 1);
-      lcd.println("ALARM ");
+      lcd.print("ALARM           "); // characters after "alarm" will be clear
+    }
+    else 
+    {
+      lcd.setCursor(0, 1);
+      lcd.print("                ");
     }
   }
 }
