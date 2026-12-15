@@ -4,7 +4,7 @@
 const int rs = 12, e = 11, d4 = 5, d5 = 4, d6 = 3, d7 = 2;
 LiquidCrystal lcd(rs, e, d4, d5, d6, d7);
 
-const int buzzerPin = 8; 
+const int buzzerPin = 9; 
 const int tiltPin = 7;
 
 bool doorOpen = false;
@@ -48,9 +48,8 @@ void loop()
   {
     lcd.print("Door closed  ");   // switch closed
   }
-
   delay(100);
-  //0 = tilted, 1 = upright 
+  
 }
 
 void doorStatus()
@@ -80,7 +79,7 @@ void doorStatus()
     digitalWrite(buzzerPin, LOW);
 
     lcd.setCursor(0, 1);
-  	lcd.print("                ");   // 16 spaces added: removes ALAR
+  	lcd.print("                ");   // 16 spaces added: removes ALARM
     
     Serial.print("CLOSED AFTER ");
     Serial.print(duration);
