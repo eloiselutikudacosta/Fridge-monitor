@@ -16,10 +16,11 @@ Tier 1: max. 12/20
 - Clean, commented Arduino code using functions (no single 300-line loop()).
 
 ## Statistics
+- How long the door has been closed for.
+- The amount of times the door has been opened.
 
 ## How to run the project
-- Arduino IDE: COM 5
+- Arduino IDE: Arduino UNO COM 5
 - Arduino library: LiquidCrystal
-- Node-RED nodes: 
-
-## Process and reflection
+- Node-RED palette: Serial
+- Node-RED nodes: Serial in, function
