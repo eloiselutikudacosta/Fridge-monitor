@@ -13,7 +13,8 @@ unsigned long alarmThreshold = 30000; // 30 seconds
 
 int openCount = 0;
 
-void setup() {
+void setup() 
+{
   // put your setup code here, to run once:
   lcd.begin(16, 2);
   
@@ -26,7 +27,6 @@ void setup() {
   Serial.begin(9600);
 
   Serial.println("Door Watcher Started");
-
 }
 
 void loop() 
@@ -50,16 +50,15 @@ void loop()
   }
 
   delay(100);
-  //0 = tilted, 1 = upright
-  
+  //0 = tilted, 1 = upright 
 }
 
 void doorStatus()
 {
-  bool sensorState = digitalRead(tiltPin);
+  bool tiltState = digitalRead(tiltPin);
 
   // Door opened
-  if (sensorState == LOW && !doorOpen)
+  if (tiltState == LOW && !doorOpen)
   {
     doorOpen = true;
     openStartTime = millis();
@@ -71,7 +70,8 @@ void doorStatus()
     Serial.println("");
   }
 
-  if (sensorState == HIGH && doorOpen)
+  // Door closed
+  if (tiltState == HIGH && doorOpen)
   {
     doorOpen = false;
 
@@ -84,7 +84,6 @@ void doorStatus()
     Serial.print(duration);
     Serial.println("");
   }
-
 }
 
 void openDuration()
@@ -97,8 +96,8 @@ void openDuration()
     {
       digitalWrite(buzzerPin, HIGH);
 
-      Serial.println("ALARM");
+      lcd.setCursor(0, 1);
+      lcd.println("ALARM ");
     }
   }
-  
 }
