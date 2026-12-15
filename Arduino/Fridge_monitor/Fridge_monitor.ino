@@ -65,9 +65,8 @@ void doorStatus()
 
     openCount++;
 
-    Serial.print("OPENED ");
-    Serial.print(openCount);
-    Serial.println(" TIME(S)");
+    Serial.print("OPEN,"); // Door has been opened x amount of times
+    Serial.println(openCount);
   }
 
   // Door closed
@@ -83,9 +82,8 @@ void doorStatus()
     lcd.setCursor(0, 1);
   	lcd.print("                ");   // 16 spaces added: removes ALARM
     
-    Serial.print("CLOSED AFTER ");
-    Serial.print(duration);
-    Serial.println(" SECOND(S)");
+    Serial.print("CLOSED,"); // Door closed after x amount of seconds
+    Serial.println(duration);
   }
 }
 
@@ -101,7 +99,7 @@ void openDuration()
 
       lcd.setCursor(0, 1);
       lcd.print("ALARM           ");
-      Serial.println("ALARM "); 
+      Serial.println("ALARM"); 
       alarmSent = true; // alarm message will only be displayed once
     }
   }
