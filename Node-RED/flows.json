@@ -1,0 +1,28 @@
+[
+    {
+        "id": "bf2d151ba2928564",
+        "type": "function",
+        "z": "b9d65a4f8b8cf85c",
+        "name": "function 1",
+        "func": "const parts = msg.payload.toString().trim().split(\",\");\nconst type = parts[0];\n\nif (type === \"OPEN\") \n{\n  return [{payload: Number(parts[1])}, null, {payload: \"OK\"}];\n}\n\nif (type === \"CLOSED\") \n{\n  return [null, {payload: Number(parts[1])}, {payload: \"OK\"}];\n}\n\nif (type === \"ALARM\") \n{\n  return [null, null, {payload: \"ALARM!\"}];\n}\nreturn null;\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 220,
+        "wires": [
+            [
+                "8b8b750b33f0430c"
+            ],
+            [
+                "81e8d4ba693c81d2"
+            ],
+            [
+                "2d7153b1a0f3fd7b"
+            ]
+        ]
+    }
+]
