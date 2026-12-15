@@ -8,6 +8,7 @@ const int buzzerPin = 9;
 const int tiltPin = 7;
 
 bool doorOpen = false;
+bool alarmSent = false;
 unsigned long openStartTime = 0; 
 unsigned long alarmThreshold = 30000; // 30 seconds
 
