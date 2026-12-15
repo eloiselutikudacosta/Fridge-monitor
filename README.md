@@ -1,5 +1,5 @@
 # Fridge-monitor
-Monitor the amount of times your fridge is opened and for how long it stays open.
+This project monitors how often and for how long a fridge door remains open. It warns the user with a buzzer when the door stays open too long and displays statistics through Node-RED.
 
 ## Tier
 Tier 1: max. 12/20
@@ -19,6 +19,7 @@ Tier 1: max. 12/20
 
 ## How to run the project
 - Arduino IDE: COM 5
+- Arduino library: LiquidCrystal
 - Node-RED nodes: 
 
 ## Process and reflection
