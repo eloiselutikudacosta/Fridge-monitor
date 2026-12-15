@@ -1,6 +1,6 @@
 #include <LiquidCrystal.h>
 
-//Pin placement LCD
+// Pin placement LCD
 const int rs = 12, e = 11, d4 = 5, d5 = 4, d6 = 3, d7 = 2;
 LiquidCrystal lcd(rs, e, d4, d5, d6, d7);
 
@@ -8,7 +8,7 @@ const int buzzerPin = 9;
 const int tiltPin = 7;
 
 bool doorOpen = false;
-unsigned long openStartTime = 0;
+unsigned long openStartTime = 0; 
 unsigned long alarmThreshold = 30000; // 30 seconds
 
 int openCount = 0;
@@ -19,9 +19,9 @@ void setup()
   lcd.begin(16, 2);
   
 
-  //Pin placement buzzer
+  // Pin placement buzzer
   pinMode(buzzerPin, OUTPUT);
-  //Pin placement tilt switch
+  // Pin placement tilt switch
   pinMode(tiltPin, INPUT_PULLUP);
 
   Serial.begin(9600);
@@ -39,14 +39,14 @@ void loop()
   int state = digitalRead(tiltPin);
 
   lcd.setCursor(0, 0);
-  //lcd.print("                "); // spaces to make sure the correct message is displayed
+  //lcd.print("                "); // Spaces to make sure the correct message is displayed
   if (state == LOW) 
   {
-    lcd.print("Door open  ");   // switch open
+    lcd.print("Door open  ");   // Switch open
   } 
   else 
   {
-    lcd.print("Door closed  ");   // switch closed
+    lcd.print("Door closed  ");   // Switch closed
   }
   delay(100);
   
@@ -57,7 +57,7 @@ void doorStatus()
   bool tiltState = digitalRead(tiltPin);
 
   // Door opened
-  if (tiltState == LOW && !doorOpen)
+  if (tiltState == HIGH && !doorOpen) // HIGH means that is open/tilted
   {
     doorOpen = true;
     openStartTime = millis();
@@ -70,9 +70,10 @@ void doorStatus()
   }
 
   // Door closed
-  if (tiltState == HIGH && doorOpen)
+  if (tiltState == LOW && doorOpen) // LOW means that it is closed/upright
   {
     doorOpen = false;
+    alarmSent = false;
 
     unsigned long duration = (millis() - openStartTime) / 1000;
 
@@ -93,18 +94,14 @@ void openDuration()
   {
     unsigned long currentTime = millis() - openStartTime;
 
-    if (currentTime > alarmThreshold)
+    if (currentTime > alarmThreshold && !alarmSent)
     {
       digitalWrite(buzzerPin, HIGH);
 
-      lcd.setCursor(0, 1);*/
-      Serial.print("ALARM           "); // characters after "alarm" will be clear
-      delay(500);
-    }
-    else 
-    {
-      //lcd.setCursor(0, 1);
-      Serial.print("");
+      lcd.setCursor(0, 1);
+      lcd.print("ALARM           ");
+      Serial.println("ALARM "); 
+      alarmSent = true; // alarm message will only be displayed once
     }
   }
 }
